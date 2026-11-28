@@ -1,0 +1,6 @@
+{
+  "name": "SpendFlow",
+  "description": "Monthly budget planner and daily expense analyzer with category allocations, visual trends, date-range reports, and limit alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">SpendFlow</string>
+    <string name="auth_tagline">Master every rupee, dollar, and day.</string>
+    <string name="auth_subtitle">Allocate category budgets, track daily averages, view visual monthly trends, and get timely alerts before you overspend.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_feature_budgets">Custom category budgets &amp; icons</string>
+    <string name="auth_feature_trends">Daily averages &amp; visual monthly trends</string>
+    <string name="auth_feature_alerts">Smart alerts near spending limits</string>
+    <string name="nav_overview">Overview</string>
+    <string name="nav_insights">Insights</string>
+    <string name="nav_budgets">Budgets</string>
+    <string name="nav_reports">Reports</string>
+    <string name="fab_add_expense">Add Expense</string>
+    <string name="notification_channel_name">Budget Limit Alerts</string>
+    <string name="notification_channel_description">Notifications when your monthly or category spending gets close to or exceeds your set limit.</string>
+    <string name="sign_out">Sign out</string>
+</resources>

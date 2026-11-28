@@ -1,0 +1,187 @@
+{
+  "entities": {
+    "BudgetSettings": {
+      "title": "BudgetSettings",
+      "description": "User's monthly overall budget limit, notification threshold, and currency preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "monthlyBudgetCents": {
+          "type": "integer",
+          "description": "Overall monthly spending limit in minor currency units (cents)."
+        },
+        "alertThresholdPercent": {
+          "type": "integer",
+          "description": "Percentage (50-100) at which near-limit notifications trigger."
+        },
+        "alertsEnabled": {
+          "type": "boolean",
+          "description": "Whether budget warning notifications are enabled."
+        },
+        "currencyCode": {
+          "type": "string",
+          "description": "ISO 4217 currency code such as USD, INR, EUR, GBP."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (submitted via FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (submitted via FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "monthlyBudgetCents",
+        "alertThresholdPercent",
+        "alertsEnabled",
+        "currencyCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BudgetCategory": {
+      "title": "BudgetCategory",
+      "description": "Expense category with custom icon, color, and allocated monthly budget limit.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the category (e.g. Petrol, Groceries, Dining)."
+        },
+        "iconKey": {
+          "type": "string",
+          "description": "Identifier mapping to a Material Symbol icon."
+        },
+        "colorHex": {
+          "type": "string",
+          "description": "Hex color string for category visual badge (e.g. #F59E0B)."
+        },
+        "allocatedBudgetCents": {
+          "type": "integer",
+          "description": "Monthly budget allocated to this category in minor currency units (cents)."
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Display sort index for ordering categories."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (submitted via FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (submitted via FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "iconKey",
+        "colorHex",
+        "allocatedBudgetCents",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExpenseItem": {
+      "title": "ExpenseItem",
+      "description": "Individual expense transaction linked to a category and date for daily and monthly analysis.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "ID of the associated BudgetCategory."
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "Denormalized category name snapshot."
+        },
+        "categoryIconKey": {
+          "type": "string",
+          "description": "Denormalized icon key snapshot."
+        },
+        "categoryColorHex": {
+          "type": "string",
+          "description": "Denormalized hex color snapshot."
+        },
+        "amountCents": {
+          "type": "integer",
+          "description": "Expense amount in minor currency units (cents), strictly positive."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional merchant or note description (empty string if none)."
+        },
+        "expenseDateEpochDay": {
+          "type": "integer",
+          "description": "Local calendar date expressed as epoch day for timezone-safe range queries."
+        },
+        "yearMonth": {
+          "type": "string",
+          "description": "YYYY-MM string for monthly trend grouping."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (submitted via FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (submitted via FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "categoryId",
+        "categoryName",
+        "categoryIconKey",
+        "categoryColorHex",
+        "amountCents",
+        "note",
+        "expenseDateEpochDay",
+        "yearMonth",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/BudgetSettings"
+      },
+      "description": "User's monthly budget settings and alert preferences."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": {
+        "$ref": "#/entities/BudgetCategory"
+      },
+      "description": "User's expense categories with icons and monthly budget allocations."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": {
+        "$ref": "#/entities/ExpenseItem"
+      },
+      "description": "User's logged expenses used for daily analysis, monthly trends, and date-range reports."
+    }
+  }
+}
